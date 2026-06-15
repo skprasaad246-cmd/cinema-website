@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUMIÈRE CINEMA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --black:     #080808;
+      --deep:      #0e0e0e;
+      --panel:     #161616;
+      --border:    #2a2a2a;
+      --gold:      #c9a84c;
+      --gold-dim:  #7a6230;
+      --red:       #c0392b;
+      --white:     #f0ece4;
+      --muted:     #7a7670;
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body:    'Inter', sans-serif;
+      --font-accent:  'Playfair Display', serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 3rem;
+      background: linear-gradient(to bottom, rgba(8,8,8,0.98), transparent);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s;
+    }
+    nav.scrolled { border-color: var(--border); background: rgba(8,8,8,0.97); }
+
+    .logo {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      letter-spacing: 0.15em;
+      color: var(--gold);
+    }
+    .logo span { color: var(--white); }
+
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-actions { display: flex; gap: 1rem; align-items: center; }
+    .btn-book {
+      background: var(--gold);
+      color: var(--black);
+      border: none;
+      padding: 0.55rem 1.4rem;
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-book:hover { background: #e2bb5c; }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      align-items: flex-end;
+      padding: 0 3rem 4rem;
+      overflow: hidden;
+    }
+
+    .hero-reel {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      transition: opacity 0.8s ease;
+    }
+
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+    .hero-slide.active { opacity: 1; }
+
+    .hero-bg {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: brightness(0.35);
+    }
+
+    /* Gradient overlay — the curtain effect */
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to right, rgba(8,8,8,0.85) 38%, transparent 70%),
+        linear-gradient(to top, rgba(8,8,8,0.9) 15%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 600px;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 32px; height: 1px;
+      background: var(--gold);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3.5rem, 7vw, 6rem);
+      line-height: 0.95;
+      letter-spacing: 0.04em;
+      color: var(--white);
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      margin-bottom: 1.4rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .hero-meta .rating {
+      background: var(--red);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.7rem;
+      padding: 0.15rem 0.45rem;
+      letter-spacing: 0.05em;
+    }
+    .hero-meta .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--border); }
+
+    .hero-desc {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: #a09c95;
+      max-width: 420px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions { display: flex; gap: 1rem; align-items: center; }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--black);
+      border: none;
+      padding: 0.85rem 2rem;
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: #e2bb5c; transform: translateY(-1px); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid var(--border);
+      padding: 0.85rem 1.8rem;
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* Slide indicators */
+    .hero-indicators {
+      position: absolute;
+      right: 3rem;
+      bottom: 4rem;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .indicator {
+      width: 2px;
+      height: 24px;
+      background: var(--border);
+      cursor: pointer;
+      transition: background 0.3s, height 0.3s;
+    }
+    .indicator.active { background: var(--gold); height: 40px; }
+
+    /* ── NOW SHOWING ── */
+    section { padding: 5rem 3rem; }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 2.5rem;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      letter-spacing: 0.06em;
+      color: var(--white);
+    }
+    .section-link {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-decoration: none;
+      border-bottom: 1px solid var(--gold-dim);
+      padding-bottom: 2px;
+      transition: border-color 0.2s;
+    }
+    .section-link:hover { border-color: var(--gold); }
+
+    .movies-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .movie-card {
+      cursor: pointer;
+      group: true;
+    }
+
+    .movie-poster {
+      position: relative;
+      aspect-ratio: 2/3;
+      overflow: hidden;
+      background: var(--panel);
+      margin-bottom: 0.9rem;
+    }
+
+    .movie-poster img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease, filter 0.4s;
+      filter: brightness(0.9);
+    }
+    .movie-card:hover .movie-poster img {
+      transform: scale(1.06);
+      filter: brightness(1);
+    }
+
+    .poster-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(8,8,8,0.9) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      display: flex;
+      align-items: flex-end;
+      padding: 1rem;
+    }
+    .movie-card:hover .poster-overlay { opacity: 1; }
+
+    .quick-book {
+      width: 100%;
+      background: var(--gold);
+      color: var(--black);
+      border: none;
+      padding: 0.6rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .genre-badge {
+      position: absolute;
+      top: 0.7rem; left: 0.7rem;
+      background: rgba(8,8,8,0.75);
+      border: 1px solid var(--border);
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0.2rem 0.5rem;
+      backdrop-filter: blur(4px);
+    }
+
+    .score-badge {
+      position: absolute;
+      top: 0.7rem; right: 0.7rem;
+      background: var(--gold);
+      color: var(--black);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.2rem 0.45rem;
+    }
+
+    .movie-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      letter-spacing: 0.05em;
+      color: var(--white);
+      margin-bottom: 0.3rem;
+    }
+    .movie-info {
+      font-size: 0.72rem;
+      color: var(--muted);
+      display: flex;
+      gap: 0.6rem;
+    }
+
+    /* ── SHOWTIMES ── */
+    .showtimes-section { background: var(--deep); }
+
+    .showtime-tabs {
+      display: flex;
+      gap: 0;
+      margin-bottom: 2.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .tab {
+      padding: 0.8rem 1.6rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+      background: none;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+    }
+    .tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+    .tab:hover:not(.active) { color: var(--white); }
+
+    .showtime-rows { display: flex; flex-direction: column; gap: 1px; background: var(--border); }
+
+    .showtime-row {
+      display: grid;
+      grid-template-columns: 80px 1fr auto;
+      align-items: center;
+      gap: 2rem;
+      background: var(--panel);
+      padding: 1.2rem 1.6rem;
+      transition: background 0.2s;
+    }
+    .showtime-row:hover { background: #1c1c1c; }
+
+    .time-display {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      letter-spacing: 0.05em;
+      color: var(--white);
+      line-height: 1;
+    }
+    .time-period {
+      font-size: 0.65rem;
+      color: var(--muted);
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .show-details {}
+    .show-movie-name {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 0.3rem;
+    }
+    .show-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .tag {
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.15rem 0.45rem;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .tag.format { border-color: var(--gold-dim); color: var(--gold); }
+
+    .show-seats {
+      text-align: right;
+    }
+    .seats-count {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+    .seats-count span { color: #4ade80; font-weight: 600; }
+    .seats-count.low span { color: var(--red); }
+
+    .btn-select {
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--gold-dim);
+      padding: 0.45rem 1.1rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn-select:hover { background: var(--gold); color: var(--black); }
+
+    /* ── SEAT PICKER MODAL ── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.92);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+      backdrop-filter: blur(6px);
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+
+    .modal {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      width: min(700px, 95vw);
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 2.5rem;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 2rem;
+    }
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      letter-spacing: 0.06em;
+      color: var(--white);
+    }
+    .modal-sub { font-size: 0.78rem; color: var(--muted); margin-top: 0.3rem; }
+
+    .close-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+      line-height: 1;
+      transition: color 0.2s;
+    }
+    .close-btn:hover { color: var(--white); }
+
+    /* Screen curve */
+    .screen-wrap {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+    .screen-curve {
+      display: inline-block;
+      width: 70%;
+      height: 6px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      border-radius: 50%;
+      margin-bottom: 0.5rem;
+      box-shadow: 0 0 20px rgba(201,168,76,0.4);
+    }
+    .screen-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .seat-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+    }
+    .seat-row {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .row-label {
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: var(--muted);
+      width: 16px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .seats-in-row {
+      display: flex;
+      gap: 0.35rem;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .seat {
+      width: 28px; height: 22px;
+      border: 1px solid var(--border);
+      background: var(--deep);
+      cursor: pointer;
+      border-radius: 3px 3px 0 0;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+      position: relative;
+    }
+    .seat::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 2px; right: 2px;
+      height: 2px;
+      background: var(--border);
+      border-radius: 0 0 2px 2px;
+    }
+    .seat:hover:not(.taken) { background: #2a2a2a; border-color: var(--gold); transform: translateY(-1px); }
+    .seat.selected { background: var(--gold); border-color: var(--gold); }
+    .seat.selected::after { background: var(--gold-dim); }
+    .seat.taken { background: #1e1e1e; border-color: #1e1e1e; cursor: not-allowed; opacity: 0.4; }
+    .seat.premium { border-color: var(--gold-dim); }
+    .seat.premium:not(.taken):not(.selected) { background: rgba(201,168,76,0.07); }
+
+    .seat-legend {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .legend-item { display: flex; align-items: center; gap: 0.5rem; font-size: 0.7rem; color: var(--muted); }
+    .legend-seat {
+      width: 16px; height: 14px;
+      border-radius: 2px 2px 0 0;
+      border: 1px solid;
+    }
+    .legend-seat.avail { background: var(--deep); border-color: var(--border); }
+    .legend-seat.sel { background: var(--gold); border-color: var(--gold); }
+    .legend-seat.tak { background: #1e1e1e; border-color: #1e1e1e; opacity: 0.4; }
+    .legend-seat.prem { background: rgba(201,168,76,0.07); border-color: var(--gold-dim); }
+
+    .modal-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+    .selection-summary { font-size: 0.85rem; color: var(--muted); }
+    .selection-summary strong { color: var(--white); font-size: 1.1rem; }
+    .total-price { font-family: var(--font-display); font-size: 1.6rem; color: var(--gold); }
+
+    /* ── EXPERIENCE SECTION ── */
+    .experience-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+    }
+    .exp-card {
+      background: var(--panel);
+      padding: 2.5rem;
+      transition: background 0.3s;
+    }
+    .exp-card:hover { background: #1c1c1c; }
+    .exp-icon {
+      font-size: 2rem;
+      margin-bottom: 1.2rem;
+      display: block;
+    }
+    .exp-name {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      letter-spacing: 0.05em;
+      color: var(--white);
+      margin-bottom: 0.6rem;
+    }
+    .exp-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.7; }
+    .exp-price {
+      margin-top: 1.2rem;
+      font-size: 0.72rem;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      font-weight: 600;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--deep);
+      border-top: 1px solid var(--border);
+      padding: 3rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 2rem;
+    }
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      letter-spacing: 0.15em;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+    }
+    .footer-tagline {
+      font-family: var(--font-accent);
+      font-style: italic;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .footer-col h4 {
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 0.5rem; }
+    .footer-col a {
+      font-size: 0.83rem;
+      color: #5a5650;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-col a:hover { color: var(--gold); }
+
+    .footer-bottom {
+      background: var(--deep);
+      border-top: 1px solid var(--border);
+      padding: 1.2rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero { padding: 0 1.5rem 3rem; }
+      section { padding: 3.5rem 1.5rem; }
+      .movies-grid { grid-template-columns: repeat(2, 1fr); }
+      .experience-grid { grid-template-columns: 1fr; }
+      footer { grid-template-columns: 1fr; padding: 2rem 1.5rem; }
+      .footer-bottom { padding: 1rem 1.5rem; flex-direction: column; gap: 0.5rem; }
+      .showtime-row { grid-template-columns: 60px 1fr; }
+      .show-seats { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="logo">Lumi<span>ère</span></div>
+  <ul class="nav-links">
+    <li><a href="#now-showing">Now Showing</a></li>
+    <li><a href="#showtimes">Showtimes</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#">Members</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-book" onclick="openModal('Book Tickets', 'Select your showtime')">Book Now</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-reel">
+    <div class="hero-slide active">
+      <img class="hero-bg" src="https://images.unsplash.com/photo-1535016120720-40c646be5580?w=1600&q=80" alt="Featured Film">
+    </div>
+    <div class="hero-slide">
+      <img class="hero-bg" src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1600&q=80" alt="Film 2">
+    </div>
+    <div class="hero-slide">
+      <img class="hero-bg" src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=1600&q=80" alt="Film 3">
+    </div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Featured Tonight</div>
+    <h1 class="hero-title" id="hero-title">DUNE:<br>AWAKENING</h1>
+    <div class="hero-meta">
+      <span class="rating">PG-13</span>
+      <span class="dot"></span>
+      <span>2h 46m</span>
+      <span class="dot"></span>
+      <span>Sci-Fi · Adventure</span>
+      <span class="dot"></span>
+      <span>2025</span>
+    </div>
+    <p class="hero-desc">A breathtaking journey across the sands of Arrakis. Paul Atreides confronts his destiny in the most immersive cinematic epic of the decade.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="openModal('Dune: Awakening', 'IMAX · Tonight 7:30 PM')">Book Seats</button>
+      <button class="btn-ghost">Watch Trailer</button>
+    </div>
+  </div>
+
+  <div class="hero-indicators">
+    <div class="indicator active" onclick="goToSlide(0)"></div>
+    <div class="indicator" onclick="goToSlide(1)"></div>
+    <div class="indicator" onclick="goToSlide(2)"></div>
+  </div>
+</section>
+
+<!-- NOW SHOWING -->
+<section id="now-showing">
+  <div class="section-header">
+    <h2 class="section-title">NOW SHOWING</h2>
+    <a href="#" class="section-link">All Films →</a>
+  </div>
+  <div class="movies-grid" id="movies-grid"></div>
+</section>
+
+<!-- SHOWTIMES -->
+<section id="showtimes" class="showtimes-section">
+  <div class="section-header">
+    <h2 class="section-title">TODAY'S SHOWTIMES</h2>
+  </div>
+  <div class="showtime-tabs">
+    <button class="tab active" onclick="switchTab(this,'all')">All Screens</button>
+    <button class="tab" onclick="switchTab(this,'imax')">IMAX</button>
+    <button class="tab" onclick="switchTab(this,'vip')">VIP Lounge</button>
+    <button class="tab" onclick="switchTab(this,'standard')">Standard</button>
+  </div>
+  <div class="showtime-rows" id="showtime-rows"></div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header">
+    <h2 class="section-title">THE EXPERIENCE</h2>
+  </div>
+  <div class="experience-grid">
+    <div class="exp-card">
+      <span class="exp-icon">🎬</span>
+      <div class="exp-name">IMAX LASER</div>
+      <p class="exp-desc">12K resolution, 12-channel immersive audio, and a screen that fills your entire field of vision. The largest format available.</p>
+      <div class="exp-price">FROM $22.50 PER SEAT</div>
+    </div>
+    <div class="exp-card">
+      <span class="exp-icon">🛋️</span>
+      <div class="exp-name">VIP LOUNGE</div>
+      <p class="exp-desc">Fully reclining leather seats, in-seat dining curated by our chef, and private bar access. Cinema as it should be.</p>
+      <div class="exp-price">FROM $38.00 PER SEAT</div>
+    </div>
+    <div class="exp-card">
+      <span class="exp-icon">🎭</span>
+      <div class="exp-name">CLASSIC HALL</div>
+      <p class="exp-desc">Our heritage 500-seat auditorium restored to its original 1930s grandeur, with Dolby Atmos sound and a full concession bar.</p>
+      <div class="exp-price">FROM $14.00 PER SEAT</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">LUMIÈRE</div>
+    <div class="footer-tagline">"Where stories live."</div>
+  </div>
+  <div class="footer-col">
+    <h4>Visit Us</h4>
+    <ul>
+      <li><a href="#">12 Grand Boulevard, City Centre</a></li>
+      <li><a href="#">Open Daily · 10:00 – 24:00</a></li>
+      <li><a href="#">+1 (555) 000-1234</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Links</h4>
+    <ul>
+      <li><a href="#">Gift Cards</a></li>
+      <li><a href="#">Membership</a></li>
+      <li><a href="#">Corporate Bookings</a></li>
+      <li><a href="#">Accessibility</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span>© 2025 Lumière Cinema. All rights reserved.</span>
+  <span>Privacy · Terms · Cookies</span>
+</div>
+
+<!-- SEAT PICKER MODAL -->
+<div class="modal-overlay" id="modal" onclick="handleOverlayClick(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title" id="modal-title">Select Seats</div>
+        <div class="modal-sub" id="modal-sub"></div>
+      </div>
+      <button class="close-btn" onclick="closeModal()">✕</button>
+    </div>
+
+    <div class="screen-wrap">
+      <div class="screen-curve"></div>
+      <div class="screen-label">Screen</div>
+    </div>
+
+    <div class="seat-legend">
+      <div class="legend-item"><div class="legend-seat avail"></div> Available</div>
+      <div class="legend-item"><div class="legend-seat sel"></div> Selected</div>
+      <div class="legend-item"><div class="legend-seat tak"></div> Taken</div>
+      <div class="legend-item"><div class="legend-seat prem"></div> Premium</div>
+    </div>
+
+    <div class="seat-grid" id="seat-grid"></div>
+
+    <div class="modal-footer">
+      <div class="selection-summary">
+        <div id="selected-count">No seats selected</div>
+        <div class="total-price" id="total-price"></div>
+      </div>
+      <button class="btn-primary" onclick="confirmBooking()">Confirm Booking</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ── DATA ──
+  const movies = [
+    { title: "DUNE: AWAKENING", genre: "Sci-Fi", rating: "PG-13", duration: "2h 46m", score: "9.1",
+      img: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=400&q=80" },
+    { title: "THE LAST ACCORD", genre: "Drama", rating: "R", duration: "2h 12m", score: "8.4",
+      img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&q=80" },
+    { title: "ECHO PROTOCOL", genre: "Thriller", rating: "PG-13", duration: "1h 58m", score: "7.9",
+      img: "https://images.unsplash.com/photo-1518020382113-a7e8fc38eac9?w=400&q=80" },
+    { title: "IRON SOLSTICE", genre: "Action", rating: "PG-13", duration: "2h 22m", score: "8.7",
+      img: "https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=400&q=80" },
+    { title: "VELVET NOIR", genre: "Mystery", rating: "R", duration: "1h 48m", score: "8.2",
+      img: "https://images.unsplash.com/photo-1519681393784-d120267933ba?w=400&q=80" },
+    { title: "SOLARA", genre: "Animation", rating: "G", duration: "1h 34m", score: "9.3",
+      img: "https://images.unsplash.com/photo-1465189684280-6a8fa9b19a7a?w=400&q=80" },
+  ];
+
+  const showtimes = [
+    { time: "10:30", period: "AM", movie: "SOLARA", format: "IMAX", hall: "Hall 1", seats: 124, total: 180, low: false },
+    { time: "12:15", period: "PM", movie: "VELVET NOIR", format: "VIP", hall: "Lounge A", seats: 8, total: 40, low: true },
+    { time: "1:00",  period: "PM", movie: "DUNE: AWAKENING", format: "IMAX", hall: "Hall 1", seats: 94, total: 300, low: false },
+    { time: "3:30",  period: "PM", movie: "ECHO PROTOCOL", format: "Standard", hall: "Hall 3", seats: 67, total: 150, low: false },
+    { time: "5:45",  period: "PM", movie: "IRON SOLSTICE", format: "Standard", hall: "Hall 2", seats: 31, total: 150, low: true },
+    { time: "7:30",  period: "PM", movie: "DUNE: AWAKENING", format: "IMAX", hall: "Hall 1", seats: 42, total: 300, low: false },
+    { time: "9:00",  period: "PM", movie: "THE LAST ACCORD", format: "VIP", hall: "Lounge B", seats: 18, total: 40, low: false },
+    { time: "10:45", period: "PM", movie: "VELVET NOIR", format: "Standard", hall: "Hall 3", seats: 5, total: 150, low: true },
+  ];
+
+  // ── RENDER MOVIES ──
+  const grid = document.getElementById('movies-grid');
+  movies.forEach(m => {
+    grid.innerHTML += `
+      <div class="movie-card" onclick="openModal('${m.title}','${m.genre} · ${m.duration}')">
+        <div class="movie-poster">
+          <img src="${m.img}" alt="${m.title}" loading="lazy">
+          <div class="genre-badge">${m.genre}</div>
+          <div class="score-badge">★ ${m.score}</div>
+          <div class="poster-overlay">
+            <button class="quick-book">Book Now</button>
+          </div>
+        </div>
+        <div class="movie-title">${m.title}</div>
+        <div class="movie-info"><span>${m.rating}</span><span>·</span><span>${m.duration}</span></div>
+      </div>`;
+  });
+
+  // ── RENDER SHOWTIMES ──
+  function renderShowtimes(filter='all') {
+    const rows = document.getElementById('showtime-rows');
+    const filtered = filter === 'all' ? showtimes :
+      showtimes.filter(s => s.format.toLowerCase().includes(filter === 'vip' ? 'vip' : filter === 'imax' ? 'imax' : 'standard'));
+    rows.innerHTML = filtered.map(s => `
+      <div class="showtime-row">
+        <div>
+          <div class="time-display">${s.time}</div>
+          <div class="time-period">${s.period}</div>
+        </div>
+        <div class="show-details">
+          <div class="show-movie-name">${s.movie}</div>
+          <div class="show-tags">
+            <span class="tag format">${s.format}</span>
+            <span class="tag">${s.hall}</span>
+            <span class="tag">2D</span>
+          </div>
+        </div>
+        <div class="show-seats">
+          <div class="seats-count ${s.low ? 'low' : ''}"><span>${s.seats} seats</span> left</div>
+          <button class="btn-select" onclick="openModal('${s.movie}','${s.format} · Today ${s.time} ${s.period}')">Select Seats</button>
+        </div>
+      </div>`).join('');
+  }
+  renderShowtimes();
+
+  function switchTab(el, filter) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    renderShowtimes(filter);
+  }
+
+  // ── HERO SLIDER ──
+  const slides = document.querySelectorAll('.hero-slide');
+  const indicators = document.querySelectorAll('.indicator');
+  const heroTitles = ['DUNE:<br>AWAKENING', 'THE LAST<br>ACCORD', 'IRON<br>SOLSTICE'];
+  let current = 0, timer;
+
+  function goToSlide(n) {
+    slides[current].classList.remove('active');
+    indicators[current].classList.remove('active');
+    current = n;
+    slides[current].classList.add('active');
+    indicators[current].classList.add('active');
+    document.getElementById('hero-title').innerHTML = heroTitles[current];
+    clearInterval(timer);
+    timer = setInterval(() => goToSlide((current + 1) % slides.length), 5000);
+  }
+  timer = setInterval(() => goToSlide((current + 1) % slides.length), 5000);
+
+  // ── SEAT MODAL ──
+  const ROWS = ['A','B','C','D','E','F','G','H'];
+  const COLS = 10;
+  const PRICE = { A: 38, B: 38, C: 22.5, D: 22.5, E: 14, F: 14, G: 14, H: 14 };
+  const PREMIUM_ROWS = ['A','B','C','D'];
+  let selectedSeats = new Set();
+  let takenSeats = new Set();
+
+  function buildSeats() {
+    takenSeats.clear();
+    // randomly mark ~35% as taken
+    ROWS.forEach(r => {
+      for(let c=1;c<=COLS;c++) {
+        if(Math.random() < 0.35) takenSeats.add(`${r}${c}`);
+      }
+    });
+  }
+
+  function renderSeats() {
+    const grid = document.getElementById('seat-grid');
+    grid.innerHTML = ROWS.map(r => `
+      <div class="seat-row">
+        <div class="row-label">${r}</div>
+        <div class="seats-in-row">
+          ${Array.from({length:COLS},(_,i)=>{
+            const id=`${r}${i+1}`;
+            const taken=takenSeats.has(id);
+            const sel=selectedSeats.has(id);
+            const prem=PREMIUM_ROWS.includes(r);
+            return `<div class="seat${taken?' taken':''}${sel?' selected':''}${prem?' premium':''}"
+              onclick="${taken?'':'toggleSeat(\''+id+'\',\''+r+'\')'}"></div>`;
+          }).join('')}
+        </div>
+        <div class="row-label">${r}</div>
+      </div>`).join('');
+  }
+
+  function toggleSeat(id, row) {
+    if(selectedSeats.has(id)) selectedSeats.delete(id);
+    else selectedSeats.add(id);
+    renderSeats();
+    updateSummary();
+  }
+
+  function updateSummary() {
+    const count = selectedSeats.size;
+    const total = [...selectedSeats].reduce((sum,id)=>sum+PRICE[id[0]],0);
+    document.getElementById('selected-count').textContent =
+      count === 0 ? 'No seats selected' : `${count} seat${count>1?'s':''} selected`;
+    document.getElementById('total-price').textContent =
+      count > 0 ? `$${total.toFixed(2)}` : '';
+  }
+
+  function openModal(title, sub) {
+    selectedSeats.clear();
+    buildSeats();
+    document.getElementById('modal-title').textContent = title;
+    document.getElementById('modal-sub').textContent = sub;
+    renderSeats();
+    updateSummary();
+    document.getElementById('modal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    document.getElementById('modal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function handleOverlayClick(e) {
+    if(e.target === document.getElementById('modal')) closeModal();
+  }
+
+  function confirmBooking() {
+    if(selectedSeats.size === 0) { alert('Please select at least one seat.'); return; }
+    const seats = [...selectedSeats].sort().join(', ');
+    const total = [...selectedSeats].reduce((sum,id)=>sum+PRICE[id[0]],0);
+    alert(`🎬 Booking Confirmed!\n\nSeats: ${seats}\nTotal: $${total.toFixed(2)}\n\nEnjoy the film!`);
+    closeModal();
+  }
+
+  // ── NAV SCROLL ──
+  window.addEventListener('scroll', () => {
+    document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
+  });
+</script>
+</body>
+</html>
